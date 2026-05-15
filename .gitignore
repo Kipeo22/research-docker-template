@@ -1,0 +1,19 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+
+.venv/
+.env
+.env.*
+
+# Datasets and experiment outputs stay on the host, but should not be committed.
+data/*
+results/*
+outputs/
+wandb/
+!data/.gitkeep
+!results/.gitkeep
+notebooks/.ipynb_checkpoints/

@@ -1,0 +1,20 @@
+# Docker build context を小さく保つための除外設定です。
+# イメージには「環境とコード」だけを入れ、巨大なデータや結果は volume で扱います。
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+
+# データセット、学習結果、ノートブックの一時ファイルは image に含めません。
+data
+outputs
+results
+notebooks/.ipynb_checkpoints
+
+# API key やローカル設定を共有 image に焼き込まないための除外です。
+.env
+.env.*
+wandb
+.DS_Store

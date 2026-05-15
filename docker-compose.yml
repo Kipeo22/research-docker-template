@@ -1,0 +1,48 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    # 変更ポイント: プロジェクトごとに image/container_name を変更します。
+    image: research-docker-template:latest
+    container_name: research-docker-template
+    working_dir: /workspace
+
+    volumes:
+      # コードは Dockerfile の COPY で image に入れます。
+      # データと結果だけをプロジェクトフォルダへ保存します。
+      # 変更ポイント: サーバーの保存先に合わせて ./data / ./results を変更できます。
+      - ./data:/workspace/data
+      - ./results:/workspace/results
+
+    environment:
+      # src/ 以下の自作モジュールを import しやすくします。
+      PYTHONPATH: /workspace
+
+      # uv の仮想環境は /workspace の外に置き、コードや出力と混ざらないようにします。
+      UV_PROJECT_ENVIRONMENT: /opt/venv
+
+      # 変更ポイント: W&B を使う場合はプロジェクト名を研究テーマに合わせます。
+      WANDB_PROJECT: research-docker-template
+      WANDB_DIR: /workspace/results/wandb
+
+      # NVIDIA Container Toolkit 用。特定 GPU だけ使う場合は `all` を `0` などに変更します。
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+
+    # Docker Compose v2 ではこれで GPU を渡せます。
+    gpus: all
+
+    stdin_open: true
+    tty: true
+    command: bash
+
+    # 古い Compose 環境で `gpus: all` が効かない場合の互換設定です。
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

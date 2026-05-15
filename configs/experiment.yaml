@@ -1,0 +1,31 @@
+# 実験ごとに最初に編集する設定ファイルです。
+# まず experiment.name、data、training、wandb を研究内容に合わせて変更してください。
+
+experiment:
+  name: template-smoke-test
+  seed: 42
+  # "auto" は CUDA が使える場合に cuda、使えない場合に cpu を選びます。
+  # 強制したい場合は "cuda" または "cpu" に変更します。
+  device: auto
+
+data:
+  # Docker 内の標準データ置き場です。大きなデータは /workspace/data 配下に置きます。
+  data_dir: /workspace/data
+
+training:
+  # このテンプレートの src/train.py は動作確認用の小さな計算だけを行います。
+  # 実際の研究では epochs、batch_size、lr などをモデルに合わせて増減してください。
+  epochs: 3
+  batch_size: 64
+  lr: 0.001
+  num_workers: 2
+
+paths:
+  # checkpoint、metrics、図などの出力先です。
+  output_dir: /workspace/results/template-smoke-test
+
+wandb:
+  # 最初は false にしておくと、wandb login なしで実行できます。
+  # 使う場合は true にし、project/name を研究テーマに合わせます。
+  enabled: false
+  project: research-docker-template
