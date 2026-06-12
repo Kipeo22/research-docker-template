@@ -13,8 +13,8 @@ services:
       # コードは Dockerfile の COPY で image に入れます。
       # データと結果だけをプロジェクトフォルダへ保存します。
       # 変更ポイント: サーバーの保存先に合わせて ./data / ./results を変更できます。
-      - ./data:/workspace/data
-      - ./results:/workspace/results
+      - data:/workspace/data
+      - results:/workspace/results
 
     environment:
       # src/ 以下の自作モジュールを import しやすくします。
@@ -46,3 +46,7 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+
+volumes:
+  data:
+  results:
